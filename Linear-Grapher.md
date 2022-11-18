@@ -57,9 +57,68 @@ As mentioned about the ranges for the graph are determined by `XRANGE` and `YRAN
 
 ---
 
+### Parser/Scanner and `Input String`
 
 
-### Coordinates, Containers and Linear-Grapher
+#### `Input String`
+
+`Input String` is structure that holds information about the user-input;
+
+<p style="text-align: center" align="center">
+  <img src="https://github.com/kana800/mathlib/blob/main/lineargrapher/.images/inputstring_t.png" alt="inputstring_t">
+  <p align="center">
+	Input String Structure
+  </p>
+</p>
+
+The `input string` structure can be found in [`inputstring.h`](https://github.com/kana800/mathlib/blob/ef69099e4647815fe1bbf44386ec8e268e50fa51/lineargrapher/inputstring.h#L14). 
+
+```c
+typedef struct InputString {
+	char string[MAXCHARCOUNT]; /*input string*/
+	int size; /*current word count*/
+	COORD* cursorpos; /*current cursor position*/
+} inputstring_t;
+```
+
+The attributes `size` and `cursorpos` track the size and current position of the cursor. The `string` attribute holds the **"user input"**, The **`MAXCHARCOUNT`** determines the length of the string, by default it is set to `10`. 
+
+
+<p style="text-align: center" align="center">
+  <img src="https://github.com/kana800/mathlib/blob/main/lineargrapher/.images/inputstring_t_string.png" alt="inputstring_t">
+  <p align="center">
+	String Variable in Input String
+  </p>
+</p>
+
+To create the `input string` struct you can use `is_createisstruct(COORD cursorpos)`; This function will create `inputstring_t` struct and initialize the *attributes*: `size` to be `0` and `cursorpos` to be argument `cursorpos`.
+
+when the `is_addChar(inputstring_t* is, char c)` method is called the following process occurs.
+
+<p style="text-align: center" align="center">
+  <img src="https://github.com/kana800/mathlib/blob/main/lineargrapher/.images/is_addChar.png" alt="is_addChar">
+  <p align="center">
+         process for adding character to the input string structure
+  </p>
+</p>
+
+---
+
+#### Parsing
+I thought of getting the user input and then **parsing**  the input and call the appropriate function.
+For example if `add (4,3)` was the inputted by the user. It will _add the coordinate_ `(4,3)` _to the table_. To make it easier, I am going to make every method that user needs to input short.
+
+- `add (4,3)` -> add coordinate
+- `rmv <idx>` -> removes the coordinate with given index
+- `plt <idx1>,<idx2>,<idx3>` -> plots the coordinates represented by the `idx1`, `idx2` and `idx3`
+
+#### `add`
+
+
+---
+
+
+### Coordinates, Containers and `Linear-Grapher`
 
 - Coordinate Structure:
 ```c
@@ -124,9 +183,3 @@ typed coordinate and allocate memory for it.
 
 <todo Removing coordinate from the container>
 
-### Parser, Scanner and `Input String`
-
-To add the coordinates to the table; I thought of getting the user input and then **parse** input and call the appropriate function. For example if `add (4,3)` was the inputted by the user. It will _add the coordinate_ `(4,3)` _to the table_ 
-
-
----

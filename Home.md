@@ -6,3 +6,4 @@ This wiki consist of the thorougher documentation on how the components of MathL
 |Component|functionality|Preview|
 |---------|-------------|-------|
 |`Linear-Grapher`| Provides the _User_ with the ability to draw linear graphs | <add image here> | 
+|[`Linear-Algebra`]()|||

@@ -1,4 +1,4 @@
-### Representation and Multiplication Of Matrices
+### Representation
 
 I have a lot of questions in my mind but the first is "How am I going to represent the matrix in code?" Lets take the *Identity Matrix* below as an example:
 

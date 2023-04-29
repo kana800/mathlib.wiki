@@ -78,12 +78,13 @@ $$
 - $c$ stand for the number of columns
 - $j$ stand for column number
 
-For example to obtain index of elements in first column of our example matrix we can replace $j$ with $1$ and we will be equation
+For example to obtain index of elements in first column of our example matrix we can replace $j$ with $1$ and equation will be
 
 $$
 \mathbf{row_{i,1}} = 3n - \mathbf{(3 - 1 + 1)} \to 3n - 3
 $$
 
+`getCol` and `getRow` will allow us to get the row or the col value that is represented by the index;
 
 
 
